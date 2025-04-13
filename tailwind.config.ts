@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,6 +62,48 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				success: {
+					DEFAULT: "#10B981",
+					50: "#E6F6F0",
+					100: "#D1EEDF",
+					200: "#A3E0C2",
+					300: "#69CEA0",
+					400: "#36BD85",
+					500: "#10B981",
+					600: "#0E9B6B",
+					700: "#0B7D56",
+					800: "#085F41",
+					900: "#05402C",
+					950: "#032018"
+				},
+				warning: {
+					DEFAULT: "#F59E0B",
+					50: "#FCF0D9",
+					100: "#FAE6C3",
+					200: "#F7D290",
+					300: "#F3BE5E",
+					400: "#F0AA2B",
+					500: "#F59E0B",
+					600: "#C98207",
+					700: "#976005",
+					800: "#644004",
+					900: "#322002",
+					950: "#191001"
+				},
+				danger: {
+					DEFAULT: "#EF4444",
+					50: "#FEE7E7",
+					100: "#FECDCD",
+					200: "#FB9B9B",
+					300: "#F86A6A",
+					400: "#F53838",
+					500: "#EF4444",
+					600: "#E71414",
+					700: "#B61010",
+					800: "#850C0C",
+					900: "#550808",
+					950: "#2A0404"
 				}
 			},
 			borderRadius: {
@@ -84,11 +127,16 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'pulse-subtle': {
+					'0%, 100%': { opacity: '1' },
+					'50%': { opacity: '0.8' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'pulse-subtle': 'pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
 			}
 		}
 	},
