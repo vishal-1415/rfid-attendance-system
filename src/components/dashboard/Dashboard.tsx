@@ -172,7 +172,7 @@ export function Dashboard({ className }: DashboardProps) {
       <StatSection 
         classroomScans={data.classroomScans}
         messScans={data.messScans}
-        duplicateScans={data.duplicateScans}
+        duplicateScans={data.duplicateScansCount}
         uniqueStudents={data.uniqueStudents}
         isLoading={isLoading}
       />

@@ -115,9 +115,9 @@ const generateScansOverTime = () => {
 };
 
 // Generate recent scans
-const generateRecentScans = (students: Student[], duplicateScans: DuplicateScan[]) => {
+const generateRecentScans = (students: Student[], duplicateScansArray: DuplicateScan[]) => {
   const recentScans = students.slice(0, 15).map(student => {
-    const isDuplicate = duplicateScans.some(ds => ds.uid === student.uid);
+    const isDuplicate = duplicateScansArray.some(ds => ds.uid === student.uid);
     return {
       uid: student.uid,
       name: student.name,
@@ -137,10 +137,10 @@ const generateRecentScans = (students: Student[], duplicateScans: DuplicateScan[
 // Generate the initial dataset
 export const generateInitialData = (): ScanData => {
   const students: Student[] = Array.from({ length: 50 }, (_, i) => generateStudent(i));
-  const duplicateScans = generateDuplicateScans(students, 8);
+  const duplicateScansArray = generateDuplicateScans(students, 8);
   const departmentData = generateDepartmentData(students);
   const scansOverTime = generateScansOverTime();
-  const recentScans = generateRecentScans(students, duplicateScans);
+  const recentScans = generateRecentScans(students, duplicateScansArray);
   
   // Calculate summary statistics
   const classroomScans = students.reduce((total, student) => 
@@ -152,12 +152,12 @@ export const generateInitialData = (): ScanData => {
   return {
     classroomScans,
     messScans,
-    duplicateScans: duplicateScans.length,
+    duplicateScansCount: duplicateScansArray.length,
     uniqueStudents: students.length,
     scansOverTime,
     departmentData,
     recentScans,
-    duplicateScans
+    duplicateScans: duplicateScansArray
   };
 };
 
@@ -196,7 +196,8 @@ export const generateNewScan = (existingData: ScanData): ScanData => {
   
   // Add to duplicate scans if it's a duplicate
   if (isDuplicate && randomLocation === "mess") {
-    newData.duplicateScans += 1;
+    newData.duplicateScansCount += 1;
+    
     newData.duplicateScans.unshift({
       uid,
       name,

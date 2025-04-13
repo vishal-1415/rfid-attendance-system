@@ -26,7 +26,7 @@ export interface DuplicateScan {
 export interface ScanData {
   classroomScans: number;
   messScans: number;
-  duplicateScans: number;
+  duplicateScansCount: number; // Renamed to avoid naming conflict
   uniqueStudents: number;
   scansOverTime: {
     time: string;
@@ -45,7 +45,7 @@ export interface ScanData {
     timestamp: string;
     isDuplicate: boolean;
   }[];
-  duplicateScans: DuplicateScan[];
+  duplicateScans: DuplicateScan[]; // This is the array of duplicate scans
 }
 
 export type FilterOptions = {
