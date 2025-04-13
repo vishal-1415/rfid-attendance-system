@@ -32,7 +32,7 @@ export function Dashboard({ className }: DashboardProps) {
     let filteredDuplicateScans = [...data.duplicateScans];
     
     // Filter by department
-    if (filters.department) {
+    if (filters.department && filters.department !== "all") {
       filteredRecentScans = filteredRecentScans.filter(
         scan => scan.department === filters.department
       );
@@ -47,7 +47,7 @@ export function Dashboard({ className }: DashboardProps) {
     }
     
     // Filter by year 
-    if (filters.year) {
+    if (filters.year && filters.year !== "all") {
       // In real app, this would filter by student year
       // For our mock data, we'll simulate this for duplicate scans only
       filteredDuplicateScans = filteredDuplicateScans.filter(
