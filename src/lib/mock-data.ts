@@ -1,142 +1,17 @@
-
-import { ScanData, Student, DuplicateScan } from "@/lib/types";
-
-// Helper to get a random integer in a range
-const getRandomInt = (min: number, max: number) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-};
-
-// Generate random time in the past few hours
-const getRandomTime = (hoursAgo = 8) => {
-  const date = new Date();
-  date.setHours(date.getHours() - getRandomInt(0, hoursAgo));
-  date.setMinutes(getRandomInt(0, 59));
-  return date.toISOString();
-};
-
-// Generate scan time increments for the past few hours
-const generateTimeIncrements = (count = 24) => {
-  const times = [];
-  const now = new Date();
-  
-  for (let i = count - 1; i >= 0; i--) {
-    const date = new Date(now);
-    date.setHours(date.getHours() - i);
-    times.push(date.toISOString());
-  }
-  
-  return times;
-};
-
-// Departments
-const departments = ["Computer Science", "Electronics", "Mechanical", "Civil", "Electrical"];
-
-// Names pool - updated to use only the specified names
-const names = ["Vishal", "Surjeeth", "Vikranth", "Praveen", "Anish"];
-
-// Generate a random student
-const generateStudent = (id: number): Student => {
-  const department = departments[getRandomInt(0, departments.length - 1)];
-  const year = getRandomInt(1, 4);
-  const location = Math.random() > 0.5 ? "classroom" : "mess";
-  const name = names[getRandomInt(0, names.length - 1)];
-  
-  const scanHistory = [];
-  const scanCount = getRandomInt(1, 5);
-  for (let i = 0; i < scanCount; i++) {
-    scanHistory.push({
-      location: Math.random() > 0.5 ? "classroom" : "mess",
-      timestamp: getRandomTime(getRandomInt(0, 8))
-    });
-  }
-  
-  return {
-    uid: `ST${100 + id}`,
-    name,
-    department,
-    year,
-    lastScan: {
-      location,
-      timestamp: getRandomTime(1)
-    },
-    scanHistory
-  };
-};
-
-// Generate duplicate scan entries
-const generateDuplicateScans = (students: Student[], count: number): DuplicateScan[] => {
-  const duplicateScans: DuplicateScan[] = [];
-  
-  for (let i = 0; i < count; i++) {
-    const student = students[getRandomInt(0, students.length - 1)];
-    duplicateScans.push({
-      uid: student.uid,
-      name: student.name,
-      department: student.department,
-      year: student.year,
-      timestamp: getRandomTime(4),
-      // No imageUrl property anymore
-    });
-  }
-  
-  // Sort by timestamp, most recent first
-  duplicateScans.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-  
-  return duplicateScans;
-};
-
-// Generate department data
-const generateDepartmentData = (students: Student[]) => {
-  const departmentCounts: Record<string, number> = {};
-  
-  students.forEach(student => {
-    if (departmentCounts[student.department]) {
-      departmentCounts[student.department] += 1;
-    } else {
-      departmentCounts[student.department] = 1;
-    }
-  });
-  
-  return Object.keys(departmentCounts).map(department => ({
-    department,
-    count: departmentCounts[department]
-  }));
-};
-
-// Generate scans over time data
-const generateScansOverTime = () => {
-  const timePoints = generateTimeIncrements();
-  
-  return timePoints.map(time => ({
-    time,
-    classroom: getRandomInt(5, 30),
-    mess: getRandomInt(5, 25)
-  }));
-};
-
-// Generate recent scans
-const generateRecentScans = (students: Student[], duplicateScansArray: DuplicateScan[]) => {
-  const recentScans = students.slice(0, 15).map(student => {
-    const isDuplicate = duplicateScansArray.some(ds => ds.uid === student.uid);
-    return {
-      uid: student.uid,
-      name: student.name,
-      department: student.department,
-      location: student.lastScan.location,
-      timestamp: student.lastScan.timestamp,
-      isDuplicate
-    };
-  });
-  
-  // Sort by timestamp, most recent first
-  recentScans.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-  
-  return recentScans;
-};
+import { ScanData } from "@/lib/types";
+import { getRandomInt } from "@/lib/utils/date-utils";
+import { names } from "@/lib/utils/constants";
+import { generateStudent } from "@/lib/generators/student-generator";
+import { 
+  generateDuplicateScans, 
+  generateDepartmentData,
+  generateScansOverTime,
+  generateRecentScans
+} from "@/lib/generators/stats-generator";
 
 // Generate the initial dataset
 export const generateInitialData = (): ScanData => {
-  const students: Student[] = Array.from({ length: 50 }, (_, i) => generateStudent(i));
+  const students = Array.from({ length: 50 }, (_, i) => generateStudent(i));
   const duplicateScansArray = generateDuplicateScans(students, 8);
   const departmentData = generateDepartmentData(students);
   const scansOverTime = generateScansOverTime();
@@ -204,7 +79,6 @@ export const generateNewScan = (existingData: ScanData): ScanData => {
       department,
       year: getRandomInt(1, 4),
       timestamp: new Date().toISOString(),
-      // No imageUrl property anymore
     });
   }
   
