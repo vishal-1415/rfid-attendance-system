@@ -1,3 +1,4 @@
+
 import { ScanData, Student, DuplicateScan } from "@/lib/types";
 
 // Helper to get a random integer in a range
@@ -30,16 +31,15 @@ const generateTimeIncrements = (count = 24) => {
 // Departments
 const departments = ["Computer Science", "Electronics", "Mechanical", "Civil", "Electrical"];
 
-// Names pool
-const firstNames = ["Rahul", "Priya", "Amit", "Sneha", "Vikram", "Neha", "Raj", "Ananya", "Arjun", "Divya"];
-const lastNames = ["Sharma", "Patel", "Kumar", "Singh", "Gupta", "Verma", "Joshi", "Reddy", "Iyer", "Kapoor"];
+// Names pool - updated to use only the specified names
+const names = ["Vishal", "Surjeeth", "Vikranth", "Praveen", "Anish"];
 
 // Generate a random student
 const generateStudent = (id: number): Student => {
   const department = departments[getRandomInt(0, departments.length - 1)];
   const year = getRandomInt(1, 4);
   const location = Math.random() > 0.5 ? "classroom" : "mess";
-  const name = `${firstNames[getRandomInt(0, firstNames.length - 1)]} ${lastNames[getRandomInt(0, lastNames.length - 1)]}`;
+  const name = names[getRandomInt(0, names.length - 1)];
   
   const scanHistory = [];
   const scanCount = getRandomInt(1, 5);
@@ -75,7 +75,7 @@ const generateDuplicateScans = (students: Student[], count: number): DuplicateSc
       department: student.department,
       year: student.year,
       timestamp: getRandomTime(4),
-      imageUrl: `https://randomuser.me/api/portraits/${getRandomInt(0, 1) ? 'men' : 'women'}/${getRandomInt(1, 70)}.jpg`
+      // No imageUrl property anymore
     });
   }
   
@@ -179,7 +179,7 @@ export const generateNewScan = (existingData: ScanData): ScanData => {
   const departmentIndex = getRandomInt(0, newData.departmentData.length - 1);
   const department = newData.departmentData[departmentIndex].department;
   const uid = `ST${100 + getRandomInt(0, 100)}`;
-  const name = `${firstNames[getRandomInt(0, firstNames.length - 1)]} ${lastNames[getRandomInt(0, lastNames.length - 1)]}`;
+  const name = names[getRandomInt(0, names.length - 1)];
   
   // Add to recent scans
   newData.recentScans.unshift({
@@ -204,7 +204,7 @@ export const generateNewScan = (existingData: ScanData): ScanData => {
       department,
       year: getRandomInt(1, 4),
       timestamp: new Date().toISOString(),
-      imageUrl: `https://randomuser.me/api/portraits/${getRandomInt(0, 1) ? 'men' : 'women'}/${getRandomInt(1, 70)}.jpg`
+      // No imageUrl property anymore
     });
   }
   
