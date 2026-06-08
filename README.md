@@ -368,7 +368,7 @@ Sathyabama Institute of Science and Technology
 
 GitHub: https://github.com/vishal-1415
 
-LinkedIn: https://linkedin.com/in/your-linkedin-id
+LinkedIn: [https://linkedin.com/in/your-linkedin-id](https://www.linkedin.com/in/vishalm1415/)
 
 ---
 
